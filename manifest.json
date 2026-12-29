@@ -1,15 +1,17 @@
+
 {
-  "name": "Bloom Jurnal",
-  "short_name": "Bloom Jurnal",
-  "description": "Your personal journal and daily planner",
+  "name": "New Year, New Me",
+  "short_name": "New Me",
+  "description": "Aplikasi pengembangan diri dan perjalanan pencapaian 2027.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fffaf8",
-  "theme_color": "#f8eaf0",
+  "orientation": "portrait",
+  "background_color": "#fff2f5",
+  "theme_color": "#f9dce6",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
