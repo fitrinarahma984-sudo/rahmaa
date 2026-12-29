@@ -1,97 +1,482 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8eaf0">
-  <title>Bloom Jurnal</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9dce6">
+<meta name="description" content="New Year, New Me - perjalanan bertumbuh setiap hari.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>New Year, New Me</title>
 
-<header class="header">
-  <a href="#" class="logo">Bloom Jurnal.</a>
-  <button id="menuBtn">☰</button>
-  <nav id="nav">
-    <a href="#home">Home</a>
-    <a href="#journal">Journal</a>
-    <a href="#notes">Notes</a>
-    <a href="#todo">To-do List</a>
-  </nav>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  --pink:#e995b2;
+  --pink2:#f8dce6;
+  --pale:#fff2f5;
+  --cream:#fffaf4;
+  --brown:#704c58;
+  --muted:#9c7784;
+  --white:#fff;
+  --shadow:0 5px 18px #d99bad22;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:linear-gradient(145deg,#fff1f5,#fffaf5 55%,#fce8ef);
+  color:var(--brown);
+  font-family:'DM Sans',sans-serif;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+header {
+  padding:22px 18px 12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  max-width:900px;
+  margin:auto;
+}
+.brand {display:flex;align-items:center;gap:12px}
+.brand-icon {
+  width:54px;height:54px;border-radius:50%;
+  background:white;border:3px solid #f8dce6;
+  display:grid;place-items:center;font-size:25px;
+  box-shadow:var(--shadow);
+}
+.brand h1 {font-size:17px;margin:0}
+.brand p {font-size:12px;color:var(--muted);margin:4px 0 0}
+.header-actions {display:flex;gap:8px}
+.icon-btn {
+  border:1px solid #f2cbd7;background:#fff9fb;
+  color:var(--brown);border-radius:50%;
+  width:40px;height:40px;font-size:17px;
+}
+main {max-width:900px;margin:auto;padding:8px 16px 105px}
+.panel {
+  background:#ffffffd9;border:1px solid #f5d1dc;
+  border-radius:23px;padding:17px;margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+.hero {
+  background:linear-gradient(120deg,#fff9f4,#fbdde7);
+  min-height:190px;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero:after {
+  content:"♡";position:absolute;right:20px;top:0;
+  font-size:115px;color:#efb7c8;opacity:.35;
+}
+.hero h2 {
+  font:italic 700 30px 'Playfair Display',serif;
+  margin:0 0 9px;color:#87566a;max-width:260px;
+}
+.hero p {margin:0;color:#956d7c;font-size:13px}
+.hero .date-pill {
+  display:inline-block;background:#f4b5c9;
+  border-radius:30px;padding:8px 14px;
+  margin-top:15px;font-size:12px;font-weight:700;
+}
+.hero-art {font-size:72px;margin-left:auto;z-index:1}
+.section-title {
+  display:flex;justify-content:space-between;
+  align-items:center;gap:8px;margin-bottom:13px;
+}
+.section-title h3 {font-size:16px;margin:0}
+.small {font-size:12px;color:var(--muted)}
+.progress-track {
+  height:12px;background:#f8e6ec;border-radius:20px;overflow:hidden;
+}
+.progress-fill {
+  height:100%;width:0;background:linear-gradient(90deg,#e995b2,#f4bdce);
+  border-radius:20px;transition:width .3s;
+}
+.progress-line {display:flex;align-items:center;gap:10px}
+.progress-line .progress-track {flex:1}
+.percent {
+  background:#f6c2d2;padding:6px 12px;border-radius:20px;
+  font-weight:700;font-size:13px;
+}
+.quick-grid {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:9px;
+  margin:14px 0;
+}
+.quick {
+  border:1px solid #f3cbd8;border-radius:18px;
+  background:#fffaf9;padding:13px 5px;text-align:center;
+  color:var(--brown);box-shadow:var(--shadow);
+  min-height:94px;font-size:11px;font-weight:600;
+}
+.quick span {display:block;font-size:27px;margin-bottom:7px}
+.target-card {
+  background:linear-gradient(120deg,#fbe0e9,#fff8f4);
+  text-align:center;
+}
+.target-card .crown {font-size:28px}
+.target-card h3 {margin:5px 0;font-size:18px}
+.target-card p {margin:5px 0;font-size:13px;color:#956d7c}
+.motivation {
+  background:linear-gradient(130deg,#fffaf4,#fce2eb);
+  text-align:center;
+}
+.motivation .quote {
+  font:italic 600 19px 'Playfair Display',serif;
+  line-height:1.5;margin:12px 0;color:#87566a;
+}
+.two-col {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check-row {
+  display:flex;align-items:center;gap:9px;
+  padding:8px 0;border-bottom:1px solid #f8e8ed;
+  font-size:13px;
+}
+.check-row:last-child {border:0}
+.check-row input {accent-color:#df8eaa;width:17px;height:17px}
+.check-row.done span {text-decoration:line-through;color:#b69aa4}
+.primary,.secondary,.danger {
+  border:0;border-radius:14px;padding:10px 15px;
+  font-weight:700;font-size:13px;
+}
+.primary {background:#e995b2;color:white}
+.secondary {background:#fbe5ec;color:#98677a}
+.danger {background:#fff0f0;color:#b65c70}
+input,textarea,select {
+  width:100%;border:1px solid #f0cbd7;border-radius:13px;
+  padding:11px;background:#fffdfc;color:var(--brown);
+  outline:none;margin:5px 0 10px;
+}
+textarea {min-height:85px;resize:vertical}
+label {font-size:12px;font-weight:700;color:#906577}
+.form-row {display:flex;gap:8px;align-items:center}
+.form-row input {flex:1}
+.item {
+  background:#fff9fa;border:1px solid #f5dce4;
+  padding:12px;border-radius:14px;margin:8px 0;
+  font-size:13px;
+}
+.item strong {display:block;margin-bottom:4px}
+.item small {color:var(--muted)}
+.empty {text-align:center;color:var(--muted);padding:18px;font-size:13px}
+.view {display:none}
+.view.active {display:block}
+.view-heading {margin:8px 0 15px}
+.view-heading h2 {
+  font:700 25px 'Playfair Display',serif;margin:0 0 5px;
+}
+.view-heading p {font-size:13px;color:var(--muted);margin:0}
+.month-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.month {
+  border:1px solid #f1cbd8;background:#fff9fb;
+  border-radius:14px;padding:12px 5px;text-align:center;
+  color:var(--brown);font-size:12px;
+}
+.month.selected {background:#f8dce6;border-color:#e995b2}
+.bottom-nav {
+  position:fixed;bottom:0;left:0;right:0;
+  display:flex;justify-content:space-around;
+  background:#fffaf4f2;backdrop-filter:blur(12px);
+  border-top:1px solid #f3d2dc;padding:9px 4px 12px;
+  z-index:10;
+}
+.nav-btn {
+  border:0;background:none;color:#9d7785;
+  font-size:10px;display:flex;flex-direction:column;
+  align-items:center;gap:4px;padding:4px 9px;
+}
+.nav-btn span {font-size:21px}
+.nav-btn.active {color:#d9799c;font-weight:700}
+.nav-btn.active span {transform:translateY(-2px)}
+footer {text-align:center;color:#b28e9a;font-size:11px;padding:10px}
+.hidden {display:none!important}
+@media(min-width:650px) {
+  .quick-grid {grid-template-columns:repeat(4,1fr)}
+  .month-grid {grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:390px) {
+  .quick-grid {grid-template-columns:repeat(3,1fr)}
+  .hero h2 {font-size:25px}
+  .hero-art {font-size:55px}
+  .two-col {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-icon">🎀</div>
+    <div>
+      <h1>New Year, New Me ♡</h1>
+      <p>Keep growing, one day at a time.</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="enableNotifications()" title="Aktifkan notifikasi">♧</button>
+    <button class="icon-btn" onclick="showTab('profil')" title="Pengaturan">⚙</button>
+  </div>
 </header>
 
 <main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="eyebrow">A LITTLE SPACE FOR YOU</span>
-    <h1>Your story,<br><i>your own bloom.</i></h1>
-    <p>Ruang kecil untuk menyimpan cerita, merangkai pikiran, dan menemani setiap perjalanan harimu.</p>
-    <a href="#journal" class="btn">Start Writing ↗</a>
-  </div>
-  <div class="hero-art">
-    <img src="icon.svg" alt="Bloom Jurnal">
-  </div>
-</section>
+  <section id="beranda" class="view active">
+    <div class="panel hero">
+      <div>
+        <h2>New Year,<br>New Me ♡</h2>
+        <p>Satu langkah kecil setiap hari.</p>
+        <span class="date-pill">JANUARI — DESEMBER 2027</span>
+      </div>
+      <div class="hero-art">🌷</div>
+    </div>
 
-<section class="welcome">
-  <div>
-    <span class="eyebrow">WELCOME TO YOUR SPACE</span>
-    <h2>Make today meaningful.</h2>
-    <p id="date"></p>
-  </div>
-  <div class="quote">"Little by little, day by day."</div>
-</section>
+    <div class="panel">
+      <div class="section-title">
+        <h3>♡ Progress Tahun Ini</h3>
+        <span class="small" id="yearLabel">2027</span>
+      </div>
+      <div class="progress-line">
+        <div class="progress-track"><div class="progress-fill" id="yearProgress"></div></div>
+        <span class="percent" id="yearPercent">0%</span>
+      </div>
+      <p class="small" id="progressMessage">Ayo mulai langkah pertamamu!</p>
+    </div>
 
-<section class="stats">
-  <div class="stat-card"><span>My Journals</span><h2 id="journalCount">0</h2></div>
-  <div class="stat-card"><span>My Notes</span><h2 id="noteCount">0</h2></div>
-  <div class="stat-card"><span>Completed Tasks</span><h2 id="doneCount">0</h2></div>
-</section>
+    <div class="quick-grid">
+      <button class="quick" onclick="showTab('wishlist')"><span>📝</span>Wishlist Harian</button>
+      <button class="quick" onclick="showTab('speaking')"><span>🎤</span>Public Speaking</button>
+      <button class="quick" onclick="showTab('reading')"><span>📖</span>Kosakata & Reading</button>
+      <button class="quick" onclick="showTab('healthy')"><span>🍎</span>Menu & Sehat</button>
+      <button class="quick" onclick="showTab('selfcare')"><span>🧴</span>Self-Care</button>
+      <button class="quick" onclick="showTab('achievement')"><span>🏆</span>Pencapaian</button>
+      <button class="quick" onclick="showTab('calendar')"><span>🗓</span>Kalender</button>
+      <button class="quick" onclick="showTab('notes')"><span>✍️</span>Catatan Diri</button>
+    </div>
 
-<section id="journal" class="section">
-  <span class="eyebrow">DEAR DIARY</span>
-  <h2>My Journal</h2>
-  <p>Write your thoughts and little moments.</p>
-  <div class="panel">
-    <input id="journalTitle" placeholder="Give your journal a title...">
-    <textarea id="journalText" placeholder="Start writing here..."></textarea>
-    <button class="btn" id="saveJournal">Save Journal</button>
-  </div>
-  <div id="journalList"></div>
-</section>
+    <div class="panel target-card">
+      <div class="crown">♛</div>
+      <span class="small">TARGET UTAMA — OKTOBER 2027</span>
+      <h3>Putra Putri UPI Purwakarta</h3>
+      <p>Terus belajar, berani mencoba, dan percaya pada prosesmu.</p>
+      <p><strong>Kamu sudah sejauh ini. Jangan berhenti melangkah! ♡</strong></p>
+    </div>
 
-<section id="notes" class="section">
-  <span class="eyebrow">QUICK REMINDER</span>
-  <h2>My Notes</h2>
-  <p>Keep your important little reminders.</p>
-  <div class="panel">
-    <input id="noteInput" placeholder="Write a note...">
-    <button class="btn" id="saveNote">Add Note +</button>
-  </div>
-  <div id="noteList"></div>
-</section>
+    <div class="two-col">
+      <div class="panel motivation">
+        <div class="section-title"><h3>✦ Motivasi Hari Ini</h3></div>
+        <div class="quote" id="dailyQuote"></div>
+        <button class="secondary" onclick="newQuote()">Motivasi lainnya ✨</button>
+      </div>
+      <div class="panel">
+        <div class="section-title"><h3>♡ Reminder Hari Ini</h3></div>
+        <div id="homeChecklist"></div>
+        <button class="secondary" onclick="showTab('wishlist')">Lihat semua</button>
+      </div>
+    </div>
 
-<section id="todo" class="section">
-  <span class="eyebrow">STAY ORGANIZED</span>
-  <h2>My To-do List</h2>
-  <p>One step at a time.</p>
-  <div class="panel">
-    <input id="taskInput" placeholder="What needs to be done?">
-    <button class="btn" id="addTask">Add Task +</button>
-  </div>
-  <div id="taskList"></div>
-</section>
+    <div class="panel">
+      <div class="section-title"><h3>🌼 Refleksi singkat</h3><span class="small">Hari ini</span></div>
+      <textarea id="homeReflection" placeholder="Apa hal baik yang sudah kamu lakukan hari ini?"></textarea>
+      <button class="primary" onclick="saveReflection()">Simpan refleksi</button>
+    </div>
+  </section>
 
-<section class="closing">
-  <h2>Bloom at your own pace.</h2>
-  <p>Every little progress matters.</p>
-</section>
+  <section id="wishlist" class="view">
+    <div class="view-heading"><h2>Daily Wishlist ♡</h2><p>Janji kecil yang ingin kamu tepati hari ini.</p></div>
+    <div class="panel">
+      <div class="section-title"><h3>Checklist harian</h3><span class="small" id="todayDate"></span></div>
+      <div id="wishlistList"></div>
+      <label>Tambah kebiasaan sendiri</label>
+      <div class="form-row">
+        <input id="habitInput" placeholder="Contoh: latihan berbicara 10 menit">
+        <button class="primary" onclick="addHabit()">Tambah</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Pengingat harian</h3>
+      <p class="small">Pilih waktu untuk menerima pengingat. Notifikasi memerlukan izin dari browser.</p>
+      <label>Waktu pengingat</label>
+      <input type="time" id="reminderTime" value="07:00">
+      <button class="primary" onclick="saveReminder()">Simpan waktu</button>
+      <button class="secondary" onclick="enableNotifications()">Aktifkan notifikasi</button>
+      <p class="small" id="notificationStatus">Notifikasi belum diaktifkan.</p>
+    </div>
+  </section>
+
+  <section id="speaking" class="view">
+    <div class="view-heading"><h2>Public Speaking 🎤</h2><p>Berlatih agar semakin berani menyampaikan pikiran.</p></div>
+    <div class="panel">
+      <h3>Catat latihanmu</h3>
+      <label>Tanggal</label><input type="date" id="sDate">
+      <label>Topik latihan</label><input id="sTopic" placeholder="Contoh: perkenalan diri">
+      <label>Durasi latihan (menit)</label><input type="number" id="sDuration" min="1" placeholder="10">
+      <label>Evaluasi diri</label><textarea id="sNote" placeholder="Apa yang sudah baik? Apa yang ingin dilatih lagi?"></textarea>
+      <button class="primary" onclick="addSpeaking()">Simpan latihan</button>
+    </div>
+    <div class="panel"><h3>Riwayat latihan</h3><div id="speakingList"></div></div>
+  </section>
+
+  <section id="reading" class="view">
+    <div class="view-heading"><h2>Reading & Vocabulary 📚</h2><p>Tambah wawasan dan kumpulkan kosakata baru.</p></div>
+    <div class="panel">
+      <h3>Daftar buku</h3>
+      <label>Judul buku</label><input id="bookTitle" placeholder="Judul buku">
+      <label>Penulis</label><input id="bookAuthor" placeholder="Nama penulis">
+      <label>Status</label>
+      <select id="bookStatus"><option value="Sedang dibaca">Sedang dibaca</option><option value="Selesai">Selesai</option><option value="Ingin dibaca">Ingin dibaca</option></select>
+      <button class="primary" onclick="addBook()">Tambah buku</button>
+      <div class="item"><strong id="bookCount">0 buku selesai dibaca</strong><small>Catat setiap buku yang kamu selesaikan.</small></div>
+      <div id="bookList"></div>
+    </div>
+    <div class="panel">
+      <h3>Kosakata baru</h3>
+      <label>Kata</label><input id="word" placeholder="Contoh: integritas">
+      <label>Arti</label><input id="meaning" placeholder="Makna kata">
+      <label>Contoh kalimat</label><textarea id="example" placeholder="Gunakan kata tersebut dalam kalimat."></textarea>
+      <button class="primary" onclick="addWord()">Simpan kosakata</button>
+      <div id="wordList"></div>
+    </div>
+  </section>
+
+  <section id="healthy" class="view">
+    <div class="view-heading"><h2>Healthy Lifestyle 🍎</h2><p>Bangun kebiasaan makan dan aktivitas yang mendukung kesehatan.</p></div>
+    <div class="panel">
+      <h3>Menu makanan pribadimu</h3>
+      <p class="small">Tambahkan menu sendiri. Pilih makanan beragam dan cukup, tanpa aturan diet ketat.</p>
+      <label>Tanggal</label><input type="date" id="mealDate">
+      <label>Waktu makan</label>
+      <select id="mealTime"><option>Sarapan</option><option>Makan siang</option><option>Makan malam</option><option>Camilan</option></select>
+      <label>Menu makanan</label><input id="mealName" placeholder="Tulis menu makananmu">
+      <button class="primary" onclick="addMeal()">Tambah menu</button>
+      <div id="mealList"></div>
+    </div>
+    <div class="panel">
+      <h3>Kebiasaan sehat hari ini</h3>
+      <div id="healthyChecks"></div>
+    </div>
+  </section>
+
+  <section id="selfcare" class="view">
+    <div class="view-heading"><h2>Self-Care 🌷</h2><p>Merawat diri dengan nyaman dan konsisten.</p></div>
+    <div class="panel">
+      <h3>Checklist perawatan diri</h3>
+      <div id="selfcareChecks"></div>
+      <p class="small">Sesuaikan frekuensi perawatan dengan kebutuhan kulit dan rambutmu. Tidak semua rutinitas perlu dilakukan setiap hari.</p>
+    </div>
+    <div class="panel">
+      <h3>Catatan self-care</h3>
+      <textarea id="careNote" placeholder="Catat rutinitas atau hal yang membuatmu nyaman."></textarea>
+      <button class="primary" onclick="saveCareNote()">Simpan catatan</button>
+    </div>
+  </section>
+
+  <section id="achievement" class="view">
+    <div class="view-heading"><h2>Pencapaian 2027 🏆</h2><p>Setiap bulan adalah kesempatan untuk berkembang.</p></div>
+    <div class="panel">
+      <div class="section-title"><h3>Perjalanan satu tahun</h3><span class="small">Januari—Desember</span></div>
+      <div class="month-grid" id="monthGrid"></div>
+    </div>
+    <div class="panel">
+      <h3>Target bulan pilihanmu</h3>
+      <select id="targetMonth" onchange="renderTargets()"></select>
+      <div id="targetList"></div>
+      <label>Tambah target</label>
+      <div class="form-row">
+        <input id="targetInput" placeholder="Target bulan ini">
+        <button class="primary" onclick="addTarget()">Tambah</button>
+      </div>
+    </div>
+    <div class="panel target-card">
+      <h3>Oktober 2027 ♛</h3>
+      <p>Persiapan Putra Putri UPI Purwakarta</p>
+      <p><strong>“Kamu sudah sejauh ini. Lihat semua usaha yang sudah kamu lakukan.”</strong></p>
+    </div>
+  </section>
+
+  <section id="calendar" class="view">
+    <div class="view-heading"><h2>Kalender 2027 🗓</h2><p>Lihat perjalanan dan catatan target bulananmu.</p></div>
+    <div class="panel">
+      <div class="month-grid" id="calendarMonths"></div>
+      <p class="small">Pilih bulan untuk melihat target bulan tersebut di halaman Pencapaian.</p>
+    </div>
+  </section>
+
+  <section id="notes" class="view">
+    <div class="view-heading"><h2>Catatan untuk Diriku ✍️</h2><p>Ruang aman untuk menulis proses dan perasaanmu.</p></div>
+    <div class="panel">
+      <h3>Refleksi hari ini</h3>
+      <textarea id="reflectionInput" placeholder="Hari ini aku belajar bahwa..."></textarea>
+      <button class="primary" onclick="saveReflectionFromNotes()">Simpan refleksi</button>
+      <div id="reflectionHistory"></div>
+    </div>
+    <div class="panel">
+      <h3>Surat untuk diriku di akhir tahun ♡</h3>
+      <p class="small">Tulis harapanmu sekarang, lalu buka kembali pada Desember.</p>
+      <textarea id="yearLetter" placeholder="Untuk diriku di Desember 2027..."></textarea>
+      <button class="primary" onclick="saveLetter()">Simpan surat</button>
+      <p class="small" id="letterStatus"></p>
+    </div>
+  </section>
+
+  <section id="profil" class="view">
+    <div class="view-heading"><h2>Profil & Pengaturan ⚙</h2><p>Atur perjalanan pengembangan dirimu.</p></div>
+    <div class="panel">
+      <label>Nama panggilan</label><input id="userName" placeholder="Namamu">
+      <label>Pengingat harian</label><input type="time" id="profileTime" value="07:00">
+      <button class="primary" onclick="saveProfile()">Simpan pengaturan</button>
+    </div>
+    <div class="panel">
+      <h3>Pasang aplikasi</h3>
+      <p class="small">Jika browser mendukung pemasangan, tombol ini akan muncul.</p>
+      <button class="primary hidden" id="installButton" onclick="installApp()">Install aplikasi</button>
+      <p class="small" id="installInfo">Kamu juga bisa memilih menu Chrome lalu “Tambahkan ke layar utama” jika tersedia.</p>
+    </div>
+    <div class="panel">
+      <h3>Backup data</h3>
+      <p class="small">Simpan salinan data secara berkala agar catatanmu tidak mudah hilang.</p>
+      <button class="secondary" onclick="exportData()">Download backup</button>
+      <label>Import backup JSON</label><input type="file" id="importFile" accept=".json">
+      <button class="secondary" onclick="importData()">Pulihkan backup</button>
+    </div>
+    <div class="panel">
+      <h3>Tentang aplikasi</h3>
+      <p class="small">New Year, New Me · 2027. Bertumbuh dengan langkah kecil setiap hari. ♡</p>
+    </div>
+  </section>
+  <footer>Made with love for your growing journey ♡</footer>
 </main>
 
-<footer>© 2026 Bloom Jurnal · Made for your little moments.</footer>
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="beranda" onclick="showTab('beranda')"><span>⌂</span>Beranda</button>
+  <button class="nav-btn" data-tab="calendar" onclick="showTab('calendar')"><span>▦</span>Kalender</button>
+  <button class="nav-btn" data-tab="achievement" onclick="showTab('achievement')"><span>♕</span>Target</button>
+  <button class="nav-btn" data-tab="notes" onclick="showTab('notes')"><span>▤</span>Catatan</button>
+  <button class="nav-btn" data-tab="profil" onclick="showTab('profil')"><span>♙</span>Profil</button>
+</nav>
 
-<script src="script.js"></script>
-</body>
-</html>
+<script>
+const KEY = "newYearNewMe_2027";
+const months = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const quotes = [
+"Jangan menunggu percaya diri untuk memulai. Keberanian tumbuh saat kamu mencoba.",
+"Sedikit kemajuan tetaplah kemajuan. Hargai prosesmu.",
+"Kamu tidak harus sempurna untuk menjadi lebih baik.",
+"Jangan bandingkan perjalananmu dengan perjalanan orang lain.",
+"Disiplin hari ini adalah hadiah untuk dirimu di masa depan.",
+"Kalau hari ini terasa berat, lakukan satu hal kecil yang masih bisa kamu lakukan.",
+"Berani mencoba adalah salah satu bentuk keberanian terbesar.",
+"Kamu boleh beristirahat. Kamu juga boleh memulai lagi.",
+"Jangan meremehkan kebiasaan kecil yang dilakukan secara konsisten.",
+"Versi terbaik dirimu dibangun dari pilihan-pilihan kecil setiap hari.",
+"Belajar pelan-pelan tetap lebih baik daripada tidak mencoba.",
+"Bangga pada dirimu bukan berarti berhenti berkembang."
+];
+const defaultHabits = [
+"Bangun dan mulai hari dengan tenang",
+"Minum air secara teratur",
+"Membaca minimal 10 menit",
+"Latihan public speaking",
+"Belajar kosakata baru",
+"Melakukan aktivitas fisik yang menyenangkan",
+"Menulis refleksi diri"
+];
+const selfItems = ["Membersihkan wajah","Menggunakan pelembap",
