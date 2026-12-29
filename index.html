@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8eaf0">
+  <title>Bloom Jurnal</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">Bloom Jurnal.</a>
+  <button id="menuBtn">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#journal">Journal</a>
+    <a href="#notes">Notes</a>
+    <a href="#todo">To-do List</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow">A LITTLE SPACE FOR YOU</span>
+    <h1>Your story,<br><i>your own bloom.</i></h1>
+    <p>Ruang kecil untuk menyimpan cerita, merangkai pikiran, dan menemani setiap perjalanan harimu.</p>
+    <a href="#journal" class="btn">Start Writing ↗</a>
+  </div>
+  <div class="hero-art">
+    <img src="icon.svg" alt="Bloom Jurnal">
+  </div>
+</section>
+
+<section class="welcome">
+  <div>
+    <span class="eyebrow">WELCOME TO YOUR SPACE</span>
+    <h2>Make today meaningful.</h2>
+    <p id="date"></p>
+  </div>
+  <div class="quote">"Little by little, day by day."</div>
+</section>
+
+<section class="stats">
+  <div class="stat-card"><span>My Journals</span><h2 id="journalCount">0</h2></div>
+  <div class="stat-card"><span>My Notes</span><h2 id="noteCount">0</h2></div>
+  <div class="stat-card"><span>Completed Tasks</span><h2 id="doneCount">0</h2></div>
+</section>
+
+<section id="journal" class="section">
+  <span class="eyebrow">DEAR DIARY</span>
+  <h2>My Journal</h2>
+  <p>Write your thoughts and little moments.</p>
+  <div class="panel">
+    <input id="journalTitle" placeholder="Give your journal a title...">
+    <textarea id="journalText" placeholder="Start writing here..."></textarea>
+    <button class="btn" id="saveJournal">Save Journal</button>
+  </div>
+  <div id="journalList"></div>
+</section>
+
+<section id="notes" class="section">
+  <span class="eyebrow">QUICK REMINDER</span>
+  <h2>My Notes</h2>
+  <p>Keep your important little reminders.</p>
+  <div class="panel">
+    <input id="noteInput" placeholder="Write a note...">
+    <button class="btn" id="saveNote">Add Note +</button>
+  </div>
+  <div id="noteList"></div>
+</section>
+
+<section id="todo" class="section">
+  <span class="eyebrow">STAY ORGANIZED</span>
+  <h2>My To-do List</h2>
+  <p>One step at a time.</p>
+  <div class="panel">
+    <input id="taskInput" placeholder="What needs to be done?">
+    <button class="btn" id="addTask">Add Task +</button>
+  </div>
+  <div id="taskList"></div>
+</section>
+
+<section class="closing">
+  <h2>Bloom at your own pace.</h2>
+  <p>Every little progress matters.</p>
+</section>
+</main>
+
+<footer>© 2026 Bloom Jurnal · Made for your little moments.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
