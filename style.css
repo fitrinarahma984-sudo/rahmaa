@@ -412,3 +412,46 @@ textarea {
     font-size: 20px;
   }
 }
+
+
+/* FULL SCREEN BLOOM JOURNAL */
+
+html {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 18px 17px 110px;
+}
+
+.bottom-nav {
+  width: 100%;
+  max-width: none;
+  left: 0;
+  transform: none;
+  border-radius: 22px 22px 0 0;
+  padding-bottom: max(17px, env(safe-area-inset-bottom));
+}
+
+.page {
+  width: 100%;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
