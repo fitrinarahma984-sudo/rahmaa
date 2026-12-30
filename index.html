@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbdce6">
+<meta name="description" content="Bloom Jurnal - perjalanan menjadi versi terbaik diriku.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Bloom Jurnal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap');
+:root{
+ --pink:#f4a9c1;--dark:#74394f;--soft:#fff0f3;
+ --bg:#fff7f8;--border:#f6d5df;--muted:#956c7b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dark);
+ font-family:Nunito,sans-serif;padding-bottom:95px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{padding:20px 18px 12px;display:flex;align-items:center;
+ justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:54px;height:54px;border-radius:50%;background:#fff;
+ display:grid;place-items:center;border:2px solid white;
+ box-shadow:0 3px 12px #e9b8c766;font-size:28px}
+h1{font-size:19px;margin:0;font-weight:900}
+.sub{font-size:12px;color:var(--muted)}
+.head-actions{display:flex;gap:8px}
+.circle{border:0;background:#ffe9ef;border-radius:50%;width:43px;height:43px;
+ color:var(--dark);font-size:21px}
+main{max-width:720px;margin:auto;padding:0 15px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#ffe0e9,#fff1f2);
+ border:1px solid #f8cfdb;border-radius:25px;padding:22px 19px;
+ min-height:175px;box-shadow:0 5px 12px #e9b8c744}
+.hero:after{content:"🎀";position:absolute;right:13px;top:12px;font-size:65px;opacity:.85}
+.pin{font-size:22px}
+.quote{font-family:"Playfair Display",serif;font-style:italic;font-size:23px;
+ line-height:1.45;max-width:78%;margin:10px 0 12px}
+.hero small{background:#f7b8cb;padding:8px 14px;border-radius:20px;font-weight:800}
+.card{background:#fff0f3;border:1px solid var(--border);border-radius:21px;
+ padding:15px;margin-top:14px;box-shadow:0 3px 9px #e8bdca44}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:0}
+.muted{color:var(--muted);font-size:12px}
+.progress{height:13px;border-radius:20px;background:#f2d0da;overflow:hidden;margin:12px 0 7px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ec91ae,#c85d85);border-radius:20px;transition:.3s}
+.percent{background:#dc83a0;color:white;border-radius:20px;padding:6px 14px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.menu{background:#fff1f2;border:1px solid #f4cfda;border-radius:20px;
+ min-height:112px;padding:12px 4px;color:var(--dark);font-weight:800;
+ font-size:12px;box-shadow:0 3px 7px #e8bdca44}
+.menu .emoji{font-size:32px;display:block;margin-bottom:5px}
+.goal{background:linear-gradient(120deg,#fbd0dd,#ffe9ee);text-align:center;padding:17px}
+.goal .emoji{font-size:35px}
+.goal strong{display:block;font-size:17px;margin:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.motivation{background:#fff3e9}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:12px;margin:8px 0}
+.check input{accent-color:#d97598;width:16px;height:16px}
+nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff5f6;
+ border-top:1px solid var(--border);display:flex;justify-content:space-around;
+ padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+nav button{border:0;background:transparent;color:var(--dark);font-size:11px;
+ font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:23px}
+nav button.active{color:#d76f94}
+.page{display:none}.page.active{display:block}
+.section-title{font-size:20px;font-weight:900;margin:18px 0 5px}
+.field{width:100%;border:1px solid var(--border);background:white;border-radius:12px;
+ padding:11px;color:var(--dark);margin:5px 0 10px;outline-color:var(--pink)}
+.btn{border:0;border-radius:20px;background:#df8eaa;color:white;
+ padding:10px 16px;font-weight:800;margin:4px 2px}
+.btn.light{background:#ffe2eb;color:var(--dark)}
+.item{background:white;border:1px solid var(--border);border-radius:14px;
+ padding:11px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.item small{display:block;color:var(--muted)}
+.item button{border:0;background:#ffe8ee;color:var(--dark);border-radius:10px;padding:6px 9px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:white;border:1px solid var(--border);border-radius:15px;padding:14px}
+.stat b{font-size:23px;display:block}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+.months{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.month{background:white;border:1px solid var(--border);padding:12px;border-radius:13px}
+.month b{display:block}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,1fr)}.quote{font-size:20px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <div class="logo">🎀</div>
+  <div><h1>Bloom Jurnal ♡</h1><div class="sub">A little progress every day ✨</div></div>
+ </div>
+ <div class="head-actions">
+  <button class="circle" onclick="showPage('reminder')" aria-label="Reminder">♧</button>
+  <button class="circle" onclick="showPage('profil')" aria-label="Profil">⚙</button>
+ </div>
+</header>
+<main>
+<section id="beranda" class="page active">
+ <div class="hero">
+  <div class="pin">📌</div>
+  <div class="quote">Disiplin hari ini, adalah versi terbaik dari dirimu nanti ♡</div>
+  <small>New Year, New Me ♡</small>
+ </div>
+ <div class="card">
+  <div class="row"><h2>📊 Progress Tahun Ini</h2><span class="muted">Jan – Okt 2027</span></div>
+  <div class="progress"><span id="mainBar"></span></div>
+  <div class="row"><small id="progressText">Ayo mulai langkah pertama menuju versi terbaikmu! ♡</small><span class="percent" id="mainPercent">0%</span></div>
+ </div>
+ <div class="grid">
+  <button class="menu" onclick="showPage('wishlist')"><span class="emoji">📋</span>Wishlist Harian</button>
+  <button class="menu" onclick="showPage('speaking')"><span class="emoji">🎤</span>Public Speaking</button>
+  <button class="menu" onclick="showPage('reading')"><span class="emoji">💬</span>Kosakata & Reading</button>
+  <button class="menu" onclick="showPage('diet')"><span class="emoji">🍎</span>Diet & Menu</button>
+  <button class="menu" onclick="showPage('selfcare')"><span class="emoji">🧴</span>Self-Care</button>
+  <button class="menu" onclick="showPage('pencapaian')"><span class="emoji">🏆</span>Pencapaian</button>
+  <button class="menu" onclick="showPage('kalender')"><span class="emoji">🗓️</span>Kalender</button>
+  <button class="menu" onclick="showPage('progress')"><span class="emoji">📈</span>Progress</button>
+ </div>
+ <div class="card goal">
+  <div class="emoji">👑</div><span class="muted">TARGET UTAMA</span>
+  <strong>Putra Putri UPI Purwakarta</strong>
+  Oktober 2027
+  <p><i>Kamu sudah sejauh ini... terus melangkah, ya! ♡</i></p>
+ </div>
+ <div class="two">
+  <div class="card motivation">
+   <h3>⭐ Motivasi Hari Ini</h3>
+   <p id="motivation" style="font-size:13px">Kamu tidak harus sempurna, cukup terus berkembang. ♡</p>
+   <button class="btn light" onclick="newMotivation()">Motivasi lagi ✨</button>
+  </div>
+  <div class="card">
+   <h3>🗓️ Reminder Hari Ini</h3>
+   <div id="homeChecks"></div>
+   <button class="btn light" onclick="showPage('wishlist')">Lihat semua ›</button>
+  </div>
+ </div>
+</section>
+
+<section id="wishlist" class="page">
+ <div class="section-title">♡ Wishlist Harian</div>
+ <p class="muted">Langkah kecil juga merupakan pencapaian.</p>
+ <div class="card"><label>Tambahkan kegiatan hari ini</label>
+ <input id="wishInput" class="field" placeholder="Contoh: latihan berbicara 5 menit">
+ <button class="btn" onclick="addWish()">+ Tambah wishlist</button>
+ <div id="wishList"></div></div>
+</section>
+
+<section id="speaking" class="page">
+ <div class="section-title">🎤 Public Speaking</div>
+ <p class="muted">Latih keberanianmu berbicara sedikit demi sedikit.</p>
+ <div class="card">
+  <h3>Catat latihan</h3>
+  <input id="speechTopic" class="field" placeholder="Topik latihan hari ini">
+  <textarea id="speechNote" class="field" placeholder="Evaluasi: apa yang sudah baik dan ingin diperbaiki?" rows="3"></textarea>
+  <button class="btn" onclick="addSpeech()">Simpan latihan</button>
+  <div id="speechList"></div>
+ </div>
+ <div class="card"><h3>Ide latihan</h3>
+ <p class="muted">Perkenalan diri · Ceritakan buku favorit · Berpendapat tentang isu pendidikan · Simulasi wawancara.</p></div>
+</section>
+
+<section id="reading" class="page">
+ <div class="section-title">📚 Kosakata & Reading</div>
+ <div class="card">
+  <h3>Vocabulary Builder</h3>
+  <input id="word" class="field" placeholder="Kosakata baru">
+  <input id="meaning" class="field" placeholder="Arti kata">
+  <input id="example" class="field" placeholder="Contoh kalimat (opsional)">
+  <button class="btn" onclick="addWord()">Simpan kosakata</button>
+  <div id="wordList"></div>
+ </div>
+ <div class="card">
+  <h3>Reading Tracker</h3>
+  <input id="book" class="field" placeholder="Judul buku">
+  <input id="author" class="field" placeholder="Penulis">
+  <input id="pages" class="field" type="number" min="1" placeholder="Jumlah halaman">
+  <select id="bookStatus" class="field"><option value="Sedang dibaca">Sedang dibaca</option><option value="Selesai">Selesai</option></select>
+  <button class="btn" onclick="addBook()">Tambah buku</button>
+  <div class="stats">
+   <div class="stat"><b id="bookTotal">0</b><small>Buku tercatat</small></div>
+   <div class="stat"><b id="bookDone">0</b><small>Buku selesai</small></div>
+  </div>
+  <div id="bookList"></div>
+ </div>
+</section>
+
+<section id="diet" class="page">
+ <div class="section-title">🍎 Healthy Lifestyle</div>
+ <p class="muted">Bangun kebiasaan makan yang beragam, cukup, dan menyenangkan. Tidak perlu menghitung kalori atau membatasi makanan secara ekstrem.</p>
+ <div class="card">
+  <h3>Menu makanan harianku</h3>
+  <input id="mealName" class="field" placeholder="Nama makanan / menu">
+  <select id="mealTime" class="field"><option>Sarapan</option><option>Makan siang</option><option>Makan malam</option><option>Camilan</option></select>
+  <textarea id="mealNote" class="field" placeholder="Catatan menu (opsional)" rows="2"></textarea>
+  <button class="btn" onclick="addMeal()">+ Tambahkan menu</button>
+  <div id="mealList"></div>
+ </div>
+ <div class="card">
+  <h3>Kebiasaan sehat hari ini</h3>
+  <div id="healthChecks"></div>
+ </div>
+</section>
+
+<section id="selfcare" class="page">
+ <div class="section-title">🧴 Self-Care Journal</div>
+ <p class="muted">Rawat diri dengan rutinitas yang nyaman dan sesuai kebutuhan.</p>
+ <div class="card">
+  <h3>Rutinitas perawatan</h3>
+  <div id="careChecks"></div>
+  <input id="careInput" class="field" placeholder="Tambahkan rutinitas sendiri">
+  <button class="btn" onclick="addCare()">+ Tambah rutinitas</button>
+ </div>
+ <div class="card"><h3>Catatan self-care</h3>
+ <textarea id="careNote" class="field" rows="3" placeholder="Bagaimana perasaanmu setelah merawat diri?"></textarea>
+ <button class="btn" onclick="saveCareNote()">Simpan catatan</button></div>
+</section>
+
+<section id="pencapaian" class="page">
+ <div class="section-title">🏆 Pencapaian</div>
+ <p class="muted">Setiap usaha layak dirayakan.</p>
+ <div class="card"><input id="achievementInput" class="field" placeholder="Pencapaian yang kamu raih">
+ <button class="btn" onclick="addAchievement()">+ Catat pencapaian</button>
+ <div id="achievementList"></div></div>
+ <div class="card goal"><div class="emoji">👑</div><h3>October 2027</h3><b>Putra Putri UPI Purwakarta</b><p class="muted">Persiapkan dirimu dengan belajar dan latihan.</p></div>
+</section>
+
+<section id="kalender" class="page">
+ <div class="section-title">🗓️ Kalender Perjalanan</div>
+ <div class="card"><h3 id="calendarTitle"></h3>
+ <div class="row"><button class="btn light" onclick="changeMonth(-1)">‹</button><button class="btn light" onclick="changeMonth(1)">›</button></div>
+ <div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:12px"></div>
+ <p class="muted">Pilih tanggal untuk mencatat agenda.</p>
+ <input type="date" id="eventDate" class="field">
+ <input id="eventName" class="field" placeholder="Nama agenda">
+ <button class="btn" onclick="addEvent()">Simpan agenda</button>
+ <div id="eventList"></div></div>
+</section>
+
+<section id="progress" class="page">
+ <div class="section-title">📈 Progress Perjalanan</div>
+ <div class="card"><h3>Ringkasan kebiasaan</h3><div class="stats">
+ <div class="stat"><b id="pWish">0</b><small>Wishlist selesai</small></div>
+ <div class="stat"><b id="pSpeech">0</b><small>Latihan speaking</small></div>
+ <div class="stat"><b id="pWords">0</b><small>Kosakata tersimpan</small></div>
+ <div class="stat"><b id="pBooks">0</b><small>Buku selesai</small></div>
+ </div></div>
+ <div class="card"><h3>Perjalanan bulanan</h3><div class="months" id="monthProgress"></div></div>
+</section>
+
+<section id="reminder" class="page">
+ <div class="section-title">🔔 Pengingat Harian</div>
+ <div class="card"><h3>Pengingat Bloom Jurnal</h3>
+ <p class="muted">Aktifkan izin notifikasi agar browser dapat mengirim pengingat.</p>
+ <button class="btn" onclick="enableNotifications()">Aktifkan notifikasi</button>
+ <label>Jam pengingat</label>
+ <input id="reminderTime" class="field" type="time" value="19:00">
+ <button class="btn" onclick="saveReminder()">Simpan jam</button>
+ <p id="notificationStatus" class="muted"></p>
+ </div>
+</section>
+
+<section id="profil" class="page">
+ <div class="section-title">♡ Profilku</div>
+ <div class="card">
+ <h3>My Bloom Journey</h3>
+ <input id="profileName" class="field" placeholder="Nama panggilan">
+ <input id="profileGoal" class="field" placeholder="Target utamaku">
+ <button class="btn" onclick="saveProfile()">Simpan profil</button>
+ </div>
+ <div class="card"><h3>Catatan untuk diriku</h3>
+ <textarea id="reflection" class="field" rows="4" placeholder="Apa hal baik yang kamu lakukan hari ini?"></textarea>
+ <button class="btn" onclick="saveReflection()">Simpan refleksi</button></div>
+ <div class="card"><button class="btn light" onclick="exportData()">Unduh cadangan dataku</button>
+ <p class="muted">Simpan cadangan secara berkala agar catatanmu aman.</p></div>
+</section>
+</main>
+
+<nav>
+ <button class="active" data-page="beranda" onclick="showPage('beranda')"><span>⌂</span>Beranda</button>
+ <button data-page="kalender" onclick="showPage('kalender')"><span>▦</span>Kalender</button>
+ <button data-page="pencapaian" onclick="showPage('pencapaian')"><span>🏆</span>Pencapaian</button>
+ <button data-page="wishlist" onclick="showPage('wishlist')"><span>▤</span>Catatan</button>
+ <button data-page="profil" onclick="showPage('profil')"><span>♙</span>Profil</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const get=(key,def=[])=>{try{return JSON.parse(localStorage.getItem('bloom_'+key))??def}catch{return def}};
+const put=(key,val)=>localStorage.setItem('bloom_'+key,JSON.stringify(val));
+let wishes=get('wishes'),speeches=get('speeches'),words=get('words'),
+ books=get('books'),meals=get('meals'),care=get('care',['Scrub','Masker','Keramas / sampo','Skincare pagi','Skincare malam']),
+ achievements=get('achievements'),events=get('events'),health=get('health',{}),careDone=get('careDone',{}),wishDone=get('wishDone',{}),calMonth=0;
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ render();window.scrollTo(0,0);
+}
+function addWish(){let v=$('wishInput').value.trim();if(!v)return;wishes.push({id:Date.now(),date:today(),text:v,done:false});put('wishes',wishes);$('wishInput').value='';render()}
+function addSpeech(){let t=$('speechTopic').value.trim();if(!t)return;speeches.push({topic:t,note:$('speechNote').value,date:today()});put('speeches',speeches);$('speechTopic').value='';$('speechNote').value='';render()}
+function addWord(){let w=$('word').value.trim(),m=$('meaning').value.trim();if(!w||!m)return;words.push({word:w,meaning:m,example:$('example').value});put('words',words);$('word').value='';$('meaning').value='';$('example').value='';render()}
+function addBook(){let b=$('book').value.trim();if(!b)return;books.push({title:b,author:$('author').value,pages:$('pages').value,status:$('bookStatus').value});put('books',books);$('book').value='';$('author').value='';$('pages').value='';render()}
+function addMeal(){let v=$('mealName').value.trim();if(!v)return;meals.push({name:v,time:$('mealTime').value,note:$('mealNote').value});put('meals',meals);$('mealName').value='';$('mealNote').value='';render()}
+function addCare(){let v=$('careInput').value.trim();if(!v)return;care.push(v);put('care',care);$('careInput').value='';render()}
+function addAchievement(){let v=$('achievementInput').value.trim();if(!v)return;achievements.push({text:v,date:today()});put('achievements',achievements);$('achievementInput').value='';render()}
+function addEvent(){let d=$('eventDate').value,n=$('eventName').value.trim();if(!d||!n)return;events.push({date:d,name:n});put('events',events);$('eventName').value='';render()}
+function saveCareNote(){put('careNote',$('careNote').value);alert('Catatan tersimpan ♡')}
+function saveProfile(){put('profile',{name:$('profileName').value,goal:$('profileGoal').value});alert('Profil tersimpan ♡')}
+function saveReflection(){put('reflection',$('reflection').value);alert('Refleksi tersimpan ♡')}
+function del(key,i){let a=get(key);a.splice(i,1);put(key,a);render()}
+function listHTML(arr,key,fn){return arr.length?arr.map((x,i)=>`<div class="item"><div>${fn(x)} </div><button onclick="del('${key}',${i})">Hapus</button></div>`).join(''):'<div class="empty">Belum ada catatan. Yuk mulai! ♡</div>'}
+function render(){
+ $('wishList').innerHTML=wishes.map((w,i)=>`<div class="item"><label><input type="checkbox" ${w.done?'checked':''} onchange="wishes[${i}].done=this.checked;put('wishes',wishes);render()"> ${esc(w.text)}<small>${w.date}</small></label><button onclick="del('wishes',${i})">Hapus</button></div>`).join('')||'<div class="empty">Wishlist kamu masih kosong ♡</div>';
+ $('speechList').innerHTML=listHTML(speeches,'speeches',x=>`🎤 ${esc(x.topic)}<small>${esc(x.date)} · ${esc(x.note)}</small>`);
+ $('wordList').innerHTML=listHTML(words,'words',x=>`<b>${esc(x.word)}</b> — ${esc(x.meaning)}<small>${esc(x.example||'')}</small>`);
+ $('bookList').innerHTML=listHTML(books,'books',x=>`📖 ${esc(x.title)}<small>${esc(x.author)} · ${esc(x.pages)} halaman · ${esc(x.status)}</small>`);
+ $('mealList').innerHTML=listHTML(meals,'meals',x=>`🍽️ ${esc(x.time)}: ${esc(x.name)}<small>${esc(x.note||'')}</small>`);
+ $('achievementList').innerHTML=listHTML(achievements,'achievements',x=>`🏆 ${esc(x.text)}<small>${x.date}</small>`);
+ $('careChecks').innerHTML=care.map((c,i)=>`<label class="check"><input type="checkbox" ${careDone[today()+'_'+i]?'checked':''} onchange="careDone['${today()}_${i}']=this.checked;put('careDone',careDone)"> ${esc(c)}</label>`).join('');
+ let h=['Makan teratur dan beragam','Minum air sesuai kebutuhan','Bergerak dengan nyaman','Istirahat cukup'];
+ $('healthChecks').innerHTML=h.map((c,i)=>`<label class="check"><input type="checkbox" ${health[today()+'_'+i]?'checked':''} onchange="health['${today()}_${i}']=this.checked;put('health',health)"> ${c}</label>`).j
