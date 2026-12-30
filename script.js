@@ -508,3 +508,27 @@ Object.assign(window, {
   saveProfile, saveReflection, saveReminder,
   enableNotification, backupData
 });
+
+window.openPage = openPage;
+window.addWish = addWish;
+window.addSpeech = addSpeech;
+window.addWord = addWord;
+window.addBook = addBook;
+window.addMenu = addMenu;
+window.addCare = addCare;
+window.addAchievement = addAchievement;
+window.addEvent = addEvent;
+window.removeItem = removeItem;
+window.toggleWish = toggleWish;
+window.toggleWishById = toggleWishById;
+window.toggleCare = toggleCare;
+window.toggleHealth = toggleHealth;
+window.changeMotivation = changeMotivation;
+window.moveMonth = moveMonth;
+window.selectDate = selectDate;
+window.saveCareJournal = saveCareJournal;
+window.saveProfile = saveProfile;
+window.saveReflection = saveReflection;
+window.saveReminder = saveReminder;
+window.enableNotification = enableNotification;
+window.backupData = backupData;
