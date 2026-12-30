@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "Bloom Jurnal",
+  "short_name": "Bloom",
+  "description": "My journey to become a better version of me.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff7f8",
+  "theme_color": "#fbdce6",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
