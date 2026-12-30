@@ -1,10 +1,12 @@
+const CACHE_NAME = "bloom-jurnal-v2";
 
-const CACHE_NAME = "bloom-jurnal-v1";
 const FILES = [
   "./",
   "./index.html",
+  "./style.css",
+  "./script.js",
   "./manifest.json",
-  "./icon.svg"
+  "./icon-192.png"
 ];
 
 self.addEventListener("install", event => {
@@ -28,9 +30,10 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      return cached || fetch(event.request).catch(() => caches.match("./index.html"));
-    })
+    caches.match(event.request).then(cached =>
+      cached || fetch(event.request)
+    )
   );
 });
