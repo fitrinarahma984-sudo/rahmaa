@@ -1,6 +1,6 @@
 {
   "name": "Bloom Jurnal",
-  "short_name": "Bloom",
+  "short_name": "Bloom Journal",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
