@@ -1,3 +1,4 @@
+
 {
   "name": "Bloom Jurnal",
   "short_name": "Bloom",
@@ -6,11 +7,13 @@
   "display": "standalone",
   "background_color": "#fce4eb",
   "theme_color": "#fbdce6",
+  "description": "Bloom Jurnal - New Year, New Me.",
   "icons": [
-  {
-    "src": "./icon-192.png",
-    "sizes": "192x192",
-    "type": "image/png",
-    "purpose": "any"
-  }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
+}
